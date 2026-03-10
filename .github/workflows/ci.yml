@@ -1,0 +1,17 @@
+# Standalone CI for localmarket-ios.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: xcodebuild -scheme LocalMarket -destination 'platform=iOS Simulator,name=iPhone 16' build
